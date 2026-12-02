@@ -1,0 +1,12 @@
+{
+ "clients": {
+  "https://bootfile.dev": "Ov23lixkuNhJtUfNLnCf",
+  "https://bootfile.net": null,
+  "http://127.0.0.1": "Ov23licmeeLGYKg42fFF"
+ },
+ "scope": "read:user",
+ "authorize": "https://github.com/login/oauth/authorize",
+ "proxy": "https://plexus-relay.wonderfulflower-d1dbdd3a.westus2.azurecontainerapps.io/v1/signin",
+ "user": "https://api.github.com/user",
+ "role": "PERSON"
+}

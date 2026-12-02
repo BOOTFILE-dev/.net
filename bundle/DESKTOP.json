@@ -1,0 +1,32 @@
+{
+ "schema": "ui-gestalt/1",
+ "id": "desktop",
+ "PREFIX": "pending",
+ "DATA": [
+  {
+   "type": "text",
+   "body": "BOOTFILE.net"
+  },
+  {
+   "type": "GESTALT",
+   "id": "circles",
+   "VERB": "show",
+   "NOUN": "CIRCLES.GESTALT.json"
+  },
+  {
+   "type": "GESTALT",
+   "id": "shelf",
+   "VERB": "show",
+   "NOUN": "SHELF.GESTALT.json"
+  },
+  {
+   "type": "GESTALT",
+   "id": "genesis",
+   "VERB": "show",
+   "NOUN": "GENESIS.GESTALT.json"
+  }
+ ],
+ "POSTFIX": {
+  "glyph": "🐧"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "ui-gestalt/1",
+ "id": "circles",
+ "PREFIX": "pending",
+ "DATA": [
+  {
+   "type": "text",
+   "style": "heading",
+   "body": "Find your people"
+  },
+  {
+   "type": "text",
+   "body": "PLEXUS joins a person's devices into one mesh, and people into circles: named meshes they share, each person keeping their own authority in them."
+  },
+  {
+   "type": "pair",
+   "key": "CIRCLES",
+   "values": [
+    "people connected into named submeshes, with the domains they share",
+    "what each person may do there is theirs to grant"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "DISCOVERY",
+   "values": [
+    "the circles you may see, found by what they are about",
+    "and a way to ask to join one"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "NOT YET OPEN",
+   "values": [
+    "circles and their search are not on this page yet",
+    "they open once the mesh runs in a browser"
+   ]
+  }
+ ],
+ "POSTFIX": {
+  "glyph": "🐧"
+ }
+}

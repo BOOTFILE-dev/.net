@@ -1,0 +1,49 @@
+{
+ "schema": "ui-role/1",
+ "roles": {
+  "GUEST": {
+   "title": "a person reading the site, before GENESIS signs them in",
+   "grants": [
+    {
+     "verbs": [
+      "get",
+      "show"
+     ],
+     "scope": [
+      "*"
+     ]
+    },
+    {
+     "verbs": [
+      "set"
+     ],
+     "scope": [
+      "person"
+     ]
+    }
+   ],
+   "lifecycle": [
+    "show"
+   ],
+   "default": true
+  },
+  "PERSON": {
+   "title": "the person GENESIS signed in: the WITNESS of their own look and letters",
+   "grants": [
+    {
+     "verbs": [
+      "get",
+      "show",
+      "set"
+     ],
+     "scope": [
+      "*"
+     ]
+    }
+   ],
+   "lifecycle": [
+    "show"
+   ]
+  }
+ }
+}

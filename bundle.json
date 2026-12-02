@@ -1,0 +1,10 @@
+{
+ "files": [
+  "MANIFEST.json",
+  "DESKTOP.json",
+  "ROLES.json",
+  "GENESIS.GESTALT.json",
+  "CIRCLES.GESTALT.json",
+  "SHELF.GESTALT.json"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "version": "1.0.0",
+ "shell": {
+  "skin": "floor",
+  "plugin": "ansi-truecolor",
+  "views": [
+   "settings",
+   "person"
+  ]
+ },
+ "words": [
+  "show",
+  "get",
+  "set",
+  "dispatch",
+  "steer",
+  "cancel",
+  "delete"
+ ],
+ "components": {}
+}

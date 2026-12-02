@@ -1,0 +1,43 @@
+{
+ "schema": "ui-gestalt/1",
+ "id": "shelf",
+ "PREFIX": "pending",
+ "DATA": [
+  {
+   "type": "text",
+   "style": "heading",
+   "body": "Plugins that follow you"
+  },
+  {
+   "type": "text",
+   "body": "STORE keeps packages, each with its content identity, its lineage, the trust others' evidence gives it, and the grants it asks for, in plain words."
+  },
+  {
+   "type": "pair",
+   "key": "ACROSS YOUR DEVICES",
+   "values": [
+    "you attest an install",
+    "it lands on a device in your mesh, never in the browser itself"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "ONE SHELF",
+   "values": [
+    "STORE runs in WebAssembly",
+    "so a page shows the same shelf a device shows"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "NOT YET OPEN",
+   "values": [
+    "the shelf is not on this page yet",
+    "it opens on the person GENESIS signs in"
+   ]
+  }
+ ],
+ "POSTFIX": {
+  "glyph": "🐧"
+ }
+}

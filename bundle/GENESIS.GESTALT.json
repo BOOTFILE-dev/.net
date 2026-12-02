@@ -1,0 +1,53 @@
+{
+ "schema": "ui-gestalt/1",
+ "id": "genesis",
+ "PREFIX": "pending",
+ "DATA": [
+  {
+   "type": "text",
+   "style": "heading",
+   "body": "GENESIS begins with who you are"
+  },
+  {
+   "type": "text",
+   "body": "BOOTFILE is a kernel made of Rust plugins: each pinned by revision, each held to laws it proves. This page is one of them, running in your browser: SHELL's web host, its core in WebAssembly, painting the same letters a BOOTFILE device paints."
+  },
+  {
+   "type": "pair",
+   "key": "STEP ONE",
+   "values": [
+    "sign in with GitHub",
+    "it asks to read your public profile, nothing more"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "WHAT IS KEPT",
+   "values": [
+    "who you are: github:<id> and your login",
+    "in this browser alone",
+    "never your token"
+   ]
+  },
+  {
+   "type": "pair",
+   "key": "WHAT FOLLOWS",
+   "values": [
+    "your glyph, then your look",
+    "the same person on each device you sign in on"
+   ]
+  }
+ ],
+ "CYOA": [
+  {
+   "VERB": "set",
+   "NOUN": "person",
+   "ARGUMENT": [
+    "signin"
+   ]
+  }
+ ],
+ "POSTFIX": {
+  "glyph": "🐧"
+ }
+}

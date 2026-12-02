@@ -2,10 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BOOTFILE</title>
-<link rel="canonical" href="https://bootfile.dev/">
-<meta http-equiv="refresh" content="0; url=https://bootfile.dev/">
-<script>location.replace("https://bootfile.dev" + location.pathname + location.search + location.hash);</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://plexus-relay.wonderfulflower-d1dbdd3a.westus2.azurecontainerapps.io https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="boot-token" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOTFILE.net</title>
+<link rel="stylesheet" href="document.css">
+<link rel="stylesheet" href="painter.css">
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }</style>
 </head>
-<body><p><a href="https://bootfile.dev/">bootfile.dev</a></p></body>
+<body>
+<!-- The kiosk: the desktop alone, as the product paints it (painter.js), for a device host to embed. A host that cannot
+     serve HTTP to it gives it window.HOST.exchange before it loads; its images stay URLs the host answers. -->
+<div id="desk" tabindex="0" autofocus></div>
+<script src="document.js"></script>
+<script src="boot.js"></script>
+<script src="painter.js"></script>
+</body>
 </html>
