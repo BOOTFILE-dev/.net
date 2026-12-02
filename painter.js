@@ -48,8 +48,8 @@ function status(text, bad) {
     alert.setAttribute("role", "alert");
     document.body.appendChild(alert);
   }
-  alert.textContent = `The desktop's host did not answer · ${text}`;
-  console.warn(text);
+  alert.textContent = `The desktop's host did not answer · ${text}${elsewhere()}`;
+  console.warn(text + elsewhere());
 }
 
 // ── the pixel rung, as the product painted it: every region at its box, every paint its own ──
@@ -512,6 +512,54 @@ function onKey(e) {
 }
 desk.addEventListener("keydown", onKey);
 
+// ── the site: a page follows the site it was loaded from ──
+/** The site this page was loaded from, named by its bytes where its host assembled it (`<meta name="site">`,
+ * shell_web::site): none where its host names none (an OS host's own pages), and such a page follows nothing. */
+const SITE = document.querySelector('meta[name="site"]')?.content || "";
+/** The site the page's host serves now, as it last said (its `site.json`): none until it has. */
+let served = "";
+/** What a page does that was `loaded` from one site, whose host `serves` one (none where it has not said), that last
+ * loaded again for the site `followed` (none where it never has), with a gesture or an event under way or not (`busy`):
+ * "same" where it runs the site served, or knows no two to compare; "reload" where another is served, once for each site
+ * served; "wait" while a gesture is under way, for the next moment none is; "held" where it loaded again for that very
+ * site already and still runs another, so a page its host cannot move on stays rather than loading for ever. */
+function follows(loaded, serves, followed, busy) {
+  if (!loaded || !serves || serves === loaded) return "same";
+  if (serves === followed) return "held";
+  return busy ? "wait" : "reload";
+}
+/** Where the page keeps the site it last loaded again for, across the loads of one tab or window. */
+const FOLLOWED = "shell-site-followed";
+let following = false, heldSaid = false;
+/** The site the host serves asked again, and the page loaded again where `follows` says so, the person's state kept
+ * first (window.HOST.kept: the web host's IndexedDB) · true where the page is loading again. A page that can keep no
+ * record of having loaded again (no sessionStorage) never does, rather than risk loading for ever. */
+async function follow() {
+  if (!SITE || following) return following;
+  try {
+    const r = await fetch("site.json", { cache: "no-store" });
+    if (!r.ok) return false;
+    served = String((await r.json()).site || "");
+    let followed;
+    try { followed = sessionStorage.getItem(FOLLOWED) || ""; } catch { followed = served; }
+    const step = follows(SITE, served, followed, !!(gesture || swipe || desk.classList.contains("busy")));
+    if (step === "held" && !heldSaid) {
+      heldSaid = true;
+      console.error(`site ${SITE} · site ${served} is served, and this page loaded again for it already: the page stays`);
+    }
+    if (step !== "reload") return false;
+    sessionStorage.setItem(FOLLOWED, served);
+    following = true;
+    console.warn(`site ${SITE} → site ${served} · the page loads again for the site its host serves`);
+    await window.HOST?.kept?.();
+    location.reload();
+    return true;
+  } catch { return following; }
+}
+/** What a failure says of the site where the host serves another than this page runs: a page whose scripts no longer
+ * agree with each other (a name document.js no longer gives) is one still open on a site its host has moved on from. */
+const elsewhere = () => SITE && served && served !== SITE ? ` · this page runs site ${SITE.slice(0, 12)}, and its host now serves site ${served.slice(0, 12)}` : "";
+
 // ── the session: the scene asked again whenever the host's session moves on, the person's text size does, or the desk changes size ──
 async function load() {
   try {
@@ -520,6 +568,7 @@ async function load() {
   } catch (e) { status(`${rung}: ${e.message}`, true); }
 }
 async function poll() {
+  if (await follow()) return;
   try {
     const s = await api("/api/session");
     page.session(s);

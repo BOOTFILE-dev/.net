@@ -1,8 +1,10 @@
 // The host core in a page: SHELL's exchange as the WebAssembly module core/ builds, its store the bundle the page
 // gives it, held in the module's memory, and a host opened on it that answers one request at a time as JSON in and JSON
 // out (LANES seam 3) through the host core's C ABI. Nothing here decides anything a host answers: it hands bytes in and
-// out. The page (boot.js) loads it, and so does the web host's law in each engine (`shell host web law`).
-import { wasi } from "./wasi.js";
+// out. The page (boot.js) loads it, and so does the web host's law in each engine (`shell host web law`). WASI comes
+// from beside it under the same site it was loaded as (its own `?site=`), so a host's cache never pairs it with another
+// site's.
+const { wasi } = await import(new URL(`./wasi.js${new URL(import.meta.url).search}`, import.meta.url));
 
 const utf8 = new TextEncoder(), text = new TextDecoder();
 

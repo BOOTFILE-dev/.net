@@ -7,7 +7,8 @@
 // answered from the same host by the service worker (sw.js), as a scheme handler answers them on an OS host, and where no
 // service worker can take the page (a browser that gives an extension's page none, or blocks them), each is a blob URL of
 // that host's answer. A module that traps is instantiated anew and its host opened again on the bundle and what IndexedDB
-// keeps, a bounded number of times before the page loads again.
+// keeps, a bounded number of times before the page loads again. The page loads again too where the site it was loaded
+// from is no longer the one served (the painter's `follows`), once what the host wrote is kept (`HOST.kept`).
 // Who is signed in is the page's person port's (person.js: SHELL's floor signs no one in; a host that signs a person in
 // serves its own): the host opens on whoever it says, and a sign-in or sign-out the exchange asks of it on an event's
 // answer (X-Shell-Person) is its to perform.
@@ -18,7 +19,15 @@
   document.querySelector('meta[name="boot-token"]').content = token;
   /** A request as its page's host is asked it: from this page's own address, as HTTP names the Host. */
   const here = request => ({ ...request, headers: { ...request.headers, Host: location.host } });
-  const at = path => new URL(path.split("/").map(encodeURIComponent).join("/"), base);
+  /** The site this page was assembled as (`<meta name="site">`), carried on every file of it the page loads, so a host
+   * that caches what it serves answers each site's files apart: a page loading again for a new site never runs an old
+   * site's module, bundle or service worker. */
+  const site = document.querySelector('meta[name="site"]')?.content || "";
+  const at = path => {
+    const url = new URL(path.split("/").map(encodeURIComponent).join("/"), base);
+    if (site) url.searchParams.set("site", site);
+    return url;
+  };
   const fetched = async path => {
     const r = await fetch(at(path));
     if (!r.ok) throw new Error(`${path} · ${r.status}`);
@@ -170,12 +179,14 @@
     const body = "bytes" in answer ? Uint8Array.from(atob(answer.bytes), c => c.charCodeAt(0)) : new TextEncoder().encode(answer.text);
     e.ports[0].postMessage({ status: answer.status, headers: answer.headers, body }, [body.buffer]);
   });
+  /** What the host wrote after the last POST, kept: what a page loading again (the painter following its site) waits on. */
+  let keeping = Promise.resolve();
   window.HOST = {
     exchange: async request => {
       const [host, answer] = await answered(request), { lost } = await opened, timeline = window.HOST.timeline;
       // The decider ready: the module's start (timeline.began) to the first scene it answers, as startup is measured.
       if (request.path.startsWith("/api/scene") && !("scene" in timeline)) timeline.scene = performance.now();
-      if (request.method === "POST") keep(host).catch(unkept);
+      if (request.method === "POST") keeping = keep(host).catch(unkept);
       const asked = answer.headers?.["X-Shell-Person"];
       if (asked) port.then(p => (asked === "signin" ? p.signIn() : p.signOut())).catch(e => console.warn(`${asked} · ${e.message}`));
       if (lost && typeof answer.text === "string") answer.text = answer.text.replace(/"(\/api\/asset\/[^"]*)"/g, (_, url) => `"${blobbed(host, url)}"`);
@@ -183,5 +194,7 @@
     },
     /** How many hosts the page opened again, each after its module trapped. */
     reopened: 0,
+    /** Settles once what the host wrote is kept in IndexedDB, for a page about to load again. */
+    kept: () => keeping,
   };
 })();
